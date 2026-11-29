@@ -1,30 +1,94 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - DotForum.Web</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/DotForum.Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/DotForum.Web.styles.css"
+          asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg forum-navbar mb-4">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">DotForum.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand text-white fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    DotForum
+                </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#forumNavigation"
+                        aria-controls="forumNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse"
+                     id="forumNavigation">
+                    <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-white"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Strona główna
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-white"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Rejestracja
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white"
+                               asp-controller="Thread"
+                               asp-action="Create">
+                                Nowy wątek
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white"
+                               asp-controller="Post"
+                               asp-action="Create"
+                               asp-route-threadId="1">
+                                Dodaj odpowiedź
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link text-white-50">
+                                Logowanie (n)
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link text-white-50">
+                                Kategorie (n)
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link text-white-50">
+                                Wyszukiwanie (n)
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link text-white-50">
+                                Wiadomości prywatne (n)
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link text-white-50">
+                                Panel administratora (n)
+                            </span>
                         </li>
                     </ul>
                 </div>
@@ -36,15 +100,15 @@
             @RenderBody()
         </main>
     </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - DotForum.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="forum-footer mt-4 py-3">
+        <div class="container text-center">
+            &copy; 2026 - DotForum
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

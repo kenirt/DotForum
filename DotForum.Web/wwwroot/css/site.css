@@ -29,3 +29,74 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+:root {
+    --forum-red: #C8202B;
+    --forum-dark-red: #760D16;
+    --forum-button-red: #8F101B;
+    --forum-hover-red: #5C0910;
+    --forum-white: #FFF5F5;
+}
+
+body {
+    background-color: var(--forum-red);
+    color: white;
+}
+
+a {
+    color: white;
+}
+
+a:hover {
+    color: var(--forum-white);
+}
+
+.forum-navbar {
+    background-color: var(--forum-dark-red);
+    color: white;
+}
+
+.forum-footer {
+    background-color: var(--forum-dark-red);
+    color: white;
+}
+
+.home-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: 35px auto;
+}
+
+.btn-forum {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 18px 24px;
+    background-color: var(--forum-button-red);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px solid var(--forum-dark-red);
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-forum:hover {
+    background-color: var(--forum-hover-red);
+    color: white;
+}
+
+.form-control {
+    background-color: white;
+    color: #212529;
+}
+
+.form-control:focus {
+    background-color: white;
+    color: #212529;
+}
