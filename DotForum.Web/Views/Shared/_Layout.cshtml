@@ -14,10 +14,12 @@
     <link rel="stylesheet"
           href="~/DotForum.Web.styles.css"
           asp-append-version="true" />
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg forum-navbar mb-4">
+        <nav class="navbar navbar-expand-lg navbar-dark forum-navbar mb-4">
             <div class="container-fluid">
                 <a class="navbar-brand text-white fw-bold"
                    asp-controller="Home"
@@ -104,13 +106,48 @@
     </div>
     <footer class="forum-footer mt-4 py-3">
         <div class="container text-center">
-            &copy; 2026 - DotForum
+            <div class="footer-links mb-1">
+                <div class="dropup d-inline-block">
+                    <button class="footer-style-btn"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                        <span>Styl</span>
+                        <svg class="style-caret" viewBox="0 0 28.769 28.769" aria-hidden="true">
+                            <path d="M28.678,5.798L14.713,23.499c-0.16,0.201-0.495,0.201-0.658,0L0.088,5.798C-0.009,5.669-0.027,5.501,0.04,5.353C0.111,5.209,0.26,5.12,0.414,5.12H28.35c0.16,0,0.31,0.089,0.378,0.233C28.798,5.501,28.776,5.669,28.678,5.798z" />
+                        </svg>
+                    </button>
+                    <ul class="dropdown-menu style-dropdown-menu">
+                        <li>
+                            <button type="button"
+                                    class="dropdown-item style-option"
+                                    data-theme-value="light">
+                                <svg class="style-check" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
+                                </svg>
+                                <span>Jasny</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button"
+                                    class="dropdown-item style-option"
+                                    data-theme-value="dark">
+                                <svg class="style-check" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />
+                                </svg>
+                                <span>Ciemny</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="small text-white-50">
+                &copy; 2026 - DotForum
+            </div>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js"
-            asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
