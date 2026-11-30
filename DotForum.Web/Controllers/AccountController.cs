@@ -1,6 +1,5 @@
-﻿
+﻿using DotForum.Web.Models;
 using Microsoft.AspNetCore.Mvc;
-using DotForum.Web.Models;
 
 namespace DotForum.Web.Controllers;
 
