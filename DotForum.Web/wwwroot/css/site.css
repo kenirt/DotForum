@@ -1,5 +1,49 @@
+/* Brand palette */
+:root {
+  --brand-primary: #8f101b;
+  --brand-primary-hover: #760d16;
+  --brand-primary-active: #5c0910;
+  --brand-navbar: #760d16;
+  --brand-accent: #c8202b;
+  --focus-ring: rgba(200, 32, 43, 0.25);
+}
+
+/* Light theme (default) */
+:root,
+[data-theme="light"] {
+  --bg-page: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-input: #ffffff;
+  --text-main: #212529;
+  --text-muted: #6c757d;
+  --border-subtle: #dee2e6;
+  --border-input: #ced4da;
+  --link-color: #8f101b;
+  --link-hover: #5c0910;
+  --danger-text: #dc3545;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg-page: #121417;
+  --bg-surface: #1c1f24;
+  --bg-input: #252930;
+  --text-main: #f1f3f5;
+  --text-muted: #9ca3af;
+  --border-subtle: #2f353d;
+  --border-input: #3f4651;
+  --link-color: #ff6b74;
+  --link-hover: #ff8e95;
+  --danger-text: #ff6b6b;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Base layout */
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,95 +52,143 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
-}
-
-:root {
-    --forum-red: #C8202B;
-    --forum-dark-red: #760D16;
-    --forum-button-red: #8F101B;
-    --forum-hover-red: #5C0910;
-    --forum-white: #FFF5F5;
-}
-
-body {
-    background-color: var(--forum-red);
-    color: white;
+body > .container {
+  flex: 1 0 auto;
 }
 
 a {
-    color: white;
+  color: var(--link-color);
+  transition: color 0.15s ease;
 }
 
 a:hover {
-    color: var(--forum-white);
+  color: var(--link-hover);
 }
 
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-danger {
+  color: var(--danger-text) !important;
+}
+
+/* Navbar & footer */
 .forum-navbar {
-    background-color: var(--forum-dark-red);
-    color: white;
+  background-color: var(--brand-navbar);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .forum-footer {
-    background-color: var(--forum-dark-red);
-    color: white;
+  margin-top: auto;
+  background-color: var(--brand-navbar);
+  color: #ffffff;
+}
+
+/* Cards & home actions */
+main .row.justify-content-center > [class*="col-md-"] {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
 }
 
 .home-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-    margin: 35px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 35px auto;
 }
 
+/* Buttons & form controls */
 .btn-forum {
-    display: block;
-    width: 100%;
-    max-width: 350px;
-    padding: 18px 24px;
-    background-color: var(--forum-button-red);
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    font-size: 1.2rem;
-    font-weight: bold;
-    border: 2px solid var(--forum-dark-red);
-    border-radius: 10px;
-    transition: background-color 0.2s ease;
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  padding: 16px 24px;
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border: 1px solid var(--brand-primary-hover);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn-forum:hover {
-    background-color: var(--forum-hover-red);
-    color: white;
+  background-color: var(--brand-primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
-.form-control {
-    background-color: white;
-    color: #212529;
+.btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.form-control:focus {
-    background-color: white;
-    color: #212529;
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary:focus-visible {
+  background-color: var(--brand-primary-hover) !important;
+  border-color: var(--brand-primary-active) !important;
+  color: #ffffff !important;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border-color: var(--border-input);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 0.2rem var(--focus-ring);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-check-input {
+  background-color: var(--bg-input);
+  border-color: var(--border-input);
+}
+
+.form-check-input:checked {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 0.2rem var(--focus-ring);
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus {
+  box-shadow: 0 0 0 0.2rem var(--focus-ring);
 }
