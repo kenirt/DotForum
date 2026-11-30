@@ -1,0 +1,85 @@
+@model DotForum.Web.Models.CreateThreadViewModel
+
+@{
+    ViewData["Title"] = "Nowy wątek";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <h2 class="mb-4">Utwórz nowy wątek</h2>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    @ViewBag.Message
+                </div>
+            }
+
+            <form asp-controller="Thread"
+                  asp-action="Create"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title"
+                           class="form-label"></label>
+
+                    <input asp-for="Title"
+                           class="form-control" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ForumId"
+                           class="form-label"></label>
+
+                    <select asp-for="ForumId"
+                            asp-items="Model.AvailableForums"
+                            class="form-select">
+                        <option value="">-- Wybierz forum --</option>
+                    </select>
+
+                    <span asp-validation-for="ForumId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Content"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Content"
+                              class="form-control"
+                              rows="6"></textarea>
+
+                    <span asp-validation-for="Content"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="IsPinned"
+                           class="form-check-input" />
+
+                    <label asp-for="IsPinned"
+                           class="form-check-label"></label>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Utwórz wątek
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
