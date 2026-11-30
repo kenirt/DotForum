@@ -13,10 +13,7 @@ public class PostController : Controller
             return BadRequest("Nieprawidłowy identyfikator wątku.");
         }
 
-        var model = new CreatePostViewModel
-        {
-            ThreadId = threadId
-        };
+        var model = new CreatePostViewModel { ThreadId = threadId };
 
         return View(model);
     }
@@ -27,16 +24,12 @@ public class PostController : Controller
     {
         if (model.ThreadId <= 0)
         {
-            ModelState.AddModelError(
-                nameof(model.ThreadId),
-                "Nieprawidłowy identyfikator wątku.");
+            ModelState.AddModelError(nameof(model.ThreadId), "Nieprawidłowy identyfikator wątku.");
         }
 
         if (string.IsNullOrWhiteSpace(model.Content))
         {
-            ModelState.AddModelError(
-                nameof(model.Content),
-                "Treść wiadomości nie może być pusta.");
+            ModelState.AddModelError(nameof(model.Content), "Treść wiadomości nie może być pusta.");
         }
 
         if (ModelState.IsValid)
@@ -45,10 +38,7 @@ public class PostController : Controller
 
             ModelState.Clear();
 
-            return View(new CreatePostViewModel
-            {
-                ThreadId = model.ThreadId
-            });
+            return View(new CreatePostViewModel { ThreadId = model.ThreadId });
         }
 
         return View(model);
