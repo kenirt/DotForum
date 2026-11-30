@@ -8,7 +8,7 @@
   --focus-ring: rgba(200, 32, 43, 0.25);
 }
 
-/* Light theme (default) */
+/* Light theme */
 :root,
 [data-theme="light"] {
   --bg-page: #f5f6f8;
@@ -94,6 +94,77 @@ a:hover {
   margin-top: auto;
   background-color: var(--brand-navbar);
   color: #ffffff;
+}
+
+.footer-style-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: 0.92rem;
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+}
+
+.footer-style-btn:hover,
+.footer-style-btn:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.style-caret {
+  width: 9px;
+  height: 9px;
+  fill: currentColor;
+  transition: transform 0.18s ease;
+}
+
+.footer-style-btn[aria-expanded="true"] .style-caret {
+  transform: rotate(180deg);
+}
+
+.style-dropdown-menu {
+  min-width: 150px;
+  padding: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+}
+
+.style-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.style-option:hover,
+.style-option:focus {
+  background-color: rgba(143, 16, 27, 0.12);
+  color: var(--text-main);
+}
+
+.style-option.is-active {
+  font-weight: 600;
+}
+
+.style-check {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  visibility: hidden;
+  flex-shrink: 0;
+}
+
+.style-option.is-active .style-check {
+  visibility: visible;
 }
 
 /* Cards & home actions */
