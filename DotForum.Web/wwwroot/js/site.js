@@ -1,4 +1,28 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿// Theme switcher helper (light / dark)
+(() => {
+  const THEME_STORAGE_KEY = "dotforum-theme";
 
-// Write your JavaScript code.
+  const applyTheme = (theme) => {
+    const resolvedTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", resolvedTheme);
+    document.documentElement.setAttribute("data-bs-theme", resolvedTheme);
+  };
+
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  }
+
+  window.DotForumTheme = {
+    set(theme) {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      applyTheme(theme);
+    },
+    toggle() {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      this.set(next);
+      return next;
+    },
+  };
+})();
