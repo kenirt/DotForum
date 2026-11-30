@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="DotForum.Application/DotForum.Application.csproj" />
+  <Project Path="DotForum.Domain/DotForum.Domain.csproj" />
+  <Project Path="DotForum.Infrastructure/DotForum.Infrastructure.csproj" />
   <Project Path="DotForum.Web/DotForum.Web.csproj" />
 </Solution>
