@@ -1,10 +1,22 @@
-﻿using DotForum.Web.Models;
+﻿using System.Security.Claims;
+using DotForum.Application.Services;
+using DotForum.Web.Models;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotForum.Web.Controllers;
 
 public class AccountController : Controller
 {
+    private readonly IAccountService _accountService;
+
+    public AccountController(IAccountService accountService)
+    {
+        _accountService = accountService;
+    }
+
     [HttpGet]
     public IActionResult Register()
     {
@@ -15,48 +27,87 @@ public class AccountController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Register(RegisterViewModel model)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var result = _accountService.Register(model.UserName, model.Email, model.Password);
+        if (!result.Success)
         {
-            ViewBag.Message = "Konto zarejestrowane.";
-            ModelState.Clear();
-            return View(new RegisterViewModel());
+            ModelState.AddModelError(string.Empty, result.Error!);
+            return View(model);
         }
 
-        return View(model);
+        ViewBag.Message = "Konto zarejestrowane. Możesz się zalogować.";
+        ModelState.Clear();
+        return View(new RegisterViewModel());
     }
 
     [HttpGet]
-    public IActionResult Login()
+    public IActionResult Login(string? returnUrl = null)
     {
+        ViewData["ReturnUrl"] = returnUrl;
         return View(new LoginViewModel());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Login(LoginViewModel model)
+    public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
     {
+        ViewData["ReturnUrl"] = returnUrl;
+
         if (string.IsNullOrWhiteSpace(model.UserNameOrEmail))
-        {
-            ModelState.AddModelError(
-                nameof(model.UserNameOrEmail),
-                "Nazwa użytkownika lub adres e-mail nie może być pusty."
-            );
-        }
+            ModelState.AddModelError(nameof(model.UserNameOrEmail), "Nazwa użytkownika lub adres e-mail nie może być pusty.");
 
         if (string.IsNullOrWhiteSpace(model.Password))
-        {
             ModelState.AddModelError(nameof(model.Password), "Hasło nie może być puste.");
-        }
 
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var user = _accountService.Authenticate(model.UserNameOrEmail, model.Password);
+        if (user is null)
         {
-            // TODO: Authenticate user against the database and issue session cookie once persistence is implemented.
-            ViewBag.Message = "Zalogowano pomyślnie.";
-            ModelState.Clear();
-
-            return View(new LoginViewModel());
+            ModelState.AddModelError(string.Empty, "Nieprawidłowe dane logowania.");
+            return View(model);
         }
 
-        return View(model);
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new(ClaimTypes.Name, user.UserName),
+            new(ClaimTypes.Email, user.Email),
+            new(ClaimTypes.Role, user.Role),
+        };
+
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var principal = new ClaimsPrincipal(identity);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal,
+            new AuthenticationProperties
+            {
+                IsPersistent = model.RememberMe,
+                ExpiresUtc = model.RememberMe
+                    ? DateTimeOffset.UtcNow.AddDays(7)
+                    : null,
+            });
+
+        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            return Redirect(returnUrl);
+
+        return RedirectToAction("Index", "Home");
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return RedirectToAction("Index", "Home");
+    }
+
+    [HttpGet]
+    public IActionResult AccessDenied() => View();
 }

@@ -38,6 +38,12 @@
                 <div class="navbar-collapse collapse"
                      id="forumNavigation">
                     <ul class="navbar-nav me-auto">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-white-50">Witaj, @User.Identity.Name (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                                </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link text-white"
                                asp-controller="Home"
@@ -45,20 +51,29 @@
                                 Strona główna
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white"
-                               asp-controller="Account"
-                               asp-action="Register">
-                                Rejestracja
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white"
-                               asp-controller="Account"
-                               asp-action="Login">
-                                Logowanie
-                            </a>
-                        </li>
+                        @using Microsoft.AspNetCore.Identity
+                        @if (User.Identity?.IsAuthenticated != true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white"
+                                asp-controller="Account"
+                                asp-action="Register">Rejestracja</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white"
+                                asp-controller="Account"
+                                asp-action="Login">Logowanie</a>
+                            </li>
+                            } else {
+                                <li class="nav-item">
+                                    <form asp-controller="Account"
+                                    asp-action="Logout"
+                                    method="post" class="d-inline">
+                                    <button type="submit"
+                                        class="nav-link text-white btn btn-link">Wyloguj</button>
+                                    </form>
+                                    </li>
+                            }
                         <li class="nav-item">
                             <a class="nav-link text-white"
                                asp-controller="Thread"
