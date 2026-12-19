@@ -15,16 +15,19 @@ public class InMemoryUserStore : IUserStore
 
     public User? FindByUserName(string userName) =>
         _users.Values.FirstOrDefault(u =>
-            string.Equals(u.UserName, userName, StringComparison.OrdinalIgnoreCase));
+            string.Equals(u.UserName, userName, StringComparison.OrdinalIgnoreCase)
+        );
 
     public User? FindByEmail(string email) =>
         _users.Values.FirstOrDefault(u =>
-            string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase));
+            string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase)
+        );
 
     public User? FindByUserNameOrEmail(string value) =>
         _users.Values.FirstOrDefault(u =>
             string.Equals(u.UserName, value, StringComparison.OrdinalIgnoreCase)
-            || string.Equals(u.Email, value, StringComparison.OrdinalIgnoreCase));
+            || string.Equals(u.Email, value, StringComparison.OrdinalIgnoreCase)
+        );
 
     public IReadOnlyList<User> GetAll() => _users.Values.OrderBy(u => u.Id).ToList();
 

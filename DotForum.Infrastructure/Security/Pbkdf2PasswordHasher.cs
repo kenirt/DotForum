@@ -21,13 +21,20 @@ public class Pbkdf2PasswordHasher : IPasswordHasher
     public bool Verify(User user, string hash, string password)
     {
         var parts = hash.Split('.', 3);
-        if (parts.Length != 3) return false;
+        if (parts.Length != 3)
+            return false;
 
         var iterations = int.Parse(parts[0]);
         var salt = Convert.FromBase64String(parts[1]);
         var expected = Convert.FromBase64String(parts[2]);
 
-        var actual = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, Algorithm, expected.Length);
+        var actual = Rfc2898DeriveBytes.Pbkdf2(
+            password,
+            salt,
+            iterations,
+            Algorithm,
+            expected.Length
+        );
         return CryptographicOperations.FixedTimeEquals(actual, expected);
     }
 }

@@ -56,7 +56,10 @@ public class AccountController : Controller
         ViewData["ReturnUrl"] = returnUrl;
 
         if (string.IsNullOrWhiteSpace(model.UserNameOrEmail))
-            ModelState.AddModelError(nameof(model.UserNameOrEmail), "Nazwa użytkownika lub adres e-mail nie może być pusty.");
+            ModelState.AddModelError(
+                nameof(model.UserNameOrEmail),
+                "Nazwa użytkownika lub adres e-mail nie może być pusty."
+            );
 
         if (string.IsNullOrWhiteSpace(model.Password))
             ModelState.AddModelError(nameof(model.Password), "Hasło nie może być puste.");
@@ -79,7 +82,10 @@ public class AccountController : Controller
             new(ClaimTypes.Role, user.Role),
         };
 
-        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme
+        );
         var principal = new ClaimsPrincipal(identity);
 
         await HttpContext.SignInAsync(
@@ -88,10 +94,9 @@ public class AccountController : Controller
             new AuthenticationProperties
             {
                 IsPersistent = model.RememberMe,
-                ExpiresUtc = model.RememberMe
-                    ? DateTimeOffset.UtcNow.AddDays(7)
-                    : null,
-            });
+                ExpiresUtc = model.RememberMe ? DateTimeOffset.UtcNow.AddDays(7) : null,
+            }
+        );
 
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             return Redirect(returnUrl);

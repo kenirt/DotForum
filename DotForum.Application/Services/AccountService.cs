@@ -37,7 +37,8 @@ public class AccountService : IAccountService
     public User? Authenticate(string userNameOrEmail, string password)
     {
         var user = _users.FindByUserNameOrEmail(userNameOrEmail);
-        if (user is null) return null;
+        if (user is null)
+            return null;
         return _hasher.Verify(user, user.PasswordHash, password) ? user : null;
     }
 }
