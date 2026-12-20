@@ -24,7 +24,7 @@ public class AccountService : IAccountService
 
         var user = new User
         {
-            UserName = userName,
+            Username = userName,
             Email = email,
             Role = Roles.User,
         };

@@ -15,7 +15,7 @@ public class InMemoryUserStore : IUserStore
 
     public User? FindByUserName(string userName) =>
         _users.Values.FirstOrDefault(u =>
-            string.Equals(u.UserName, userName, StringComparison.OrdinalIgnoreCase)
+            string.Equals(u.Username, userName, StringComparison.OrdinalIgnoreCase)
         );
 
     public User? FindByEmail(string email) =>
@@ -25,7 +25,7 @@ public class InMemoryUserStore : IUserStore
 
     public User? FindByUserNameOrEmail(string value) =>
         _users.Values.FirstOrDefault(u =>
-            string.Equals(u.UserName, value, StringComparison.OrdinalIgnoreCase)
+            string.Equals(u.Username, value, StringComparison.OrdinalIgnoreCase)
             || string.Equals(u.Email, value, StringComparison.OrdinalIgnoreCase)
         );
 

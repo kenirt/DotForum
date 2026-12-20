@@ -61,7 +61,7 @@ static void SeedAdmin(IUserStore users, IPasswordHasher hasher)
 
     var admin = new User
     {
-        UserName = "admin",
+        Username = "admin",
         Email = "admin@dotforum.local",
         Role = Roles.Admin,
     };
