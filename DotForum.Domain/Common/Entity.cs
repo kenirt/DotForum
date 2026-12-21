@@ -3,11 +3,9 @@ namespace DotForum.Domain.Common;
 public abstract class Entity<TId>
     where TId : notnull
 {
-    public TId Id { get; protected init; } = default!;
+    public TId Id { get; protected set; } = default!;
 
-    protected Entity() { }
-
-    protected Entity(TId id)
+    internal void AssignId(TId id)
     {
         Id = id;
     }

@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Elementy rozwiązania/">
+    <File Path=".csharpierignore" />
+    <File Path=".csharpierrc" />
+  </Folder>
   <Project Path="DotForum.Application/DotForum.Application.csproj" />
   <Project Path="DotForum.Domain/DotForum.Domain.csproj" />
   <Project Path="DotForum.Infrastructure/DotForum.Infrastructure.csproj" />
