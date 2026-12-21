@@ -1,5 +1,6 @@
 ﻿using System.Collections.Concurrent;
 using DotForum.Domain.Abstractions;
+using DotForum.Domain.Common;
 using DotForum.Domain.Entities;
 
 namespace DotForum.Infrastructure.InMemory;
@@ -34,7 +35,7 @@ public class InMemoryUserStore : IUserStore
     public User Add(User user)
     {
         var id = Interlocked.Increment(ref _nextId);
-        user.Id = id;
+        user.AssignId(id);
         _users[id] = user;
         return user;
     }

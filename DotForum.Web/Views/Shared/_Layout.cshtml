@@ -41,7 +41,7 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <span class="nav-link text-white-50">Witaj, @User.Identity.Name (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                                <span class="nav-link text-white-50">Witaj, @User.Identity.Name (@User.FindFirst(ClaimTypes.Role)?.Value)</span>
                                 </li>
                         }
                         <li class="nav-item">
@@ -51,7 +51,6 @@
                                 Strona główna
                             </a>
                         </li>
-                        @using Microsoft.AspNetCore.Identity
                         @if (User.Identity?.IsAuthenticated != true)
                         {
                             <li class="nav-item">

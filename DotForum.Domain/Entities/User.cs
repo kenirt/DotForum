@@ -8,7 +8,6 @@ public class User : Entity<int>
     public string Email { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
     public string Role { get; set; } = Roles.User;
-    public DateTime RegisteredAt { get; set; } = DateTime.UtcNow;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public int PostCount { get; set; }
     public int InactivityMinutes { get; set; } = 20;
