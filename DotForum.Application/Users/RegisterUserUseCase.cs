@@ -30,8 +30,7 @@ public class RegisterUserUseCase(IUserRepository users, IPasswordHasher hasher)
             PasswordHash = _hasher.Hash(password),
         };
 
-        if (!await _users.TryAddAsync(user, cancellationToken))
-            return RegisterUserResult.Fail("Nazwa użytkownika lub adres e-mail jest już zajęty.");
+        await _users.AddAsync(user, cancellationToken);
 
         return RegisterUserResult.Ok();
     }
