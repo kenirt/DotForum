@@ -1,0 +1,44 @@
+@model ForumThread
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index">Strona główna</a>
+            </li>
+            <li class="breadcrumb-item">@Model.Forum.Name</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+            @if (Model.IsPinned)
+            {
+                <span class="badge bg-secondary me-1">Przyklejony</span>
+            }
+            @Model.Title
+        </h2>
+
+        <a asp-controller="Post"
+           asp-action="Create"
+           asp-route-threadId="@Model.Id"
+           class="btn btn-primary">
+            Odpowiedz
+        </a>
+    </div>
+
+    @foreach (var post in Model.Posts)
+    {
+        <div class="card forum-card mb-3" id="post-@post.Id">
+            <div class="card-header d-flex justify-content-between">
+                <strong>@post.Author.Username</strong>
+                <small class="text-muted">@post.CreatedAt.ToDisplay()</small>
+            </div>
+            <div class="card-body post-content">@post.Content</div>
+        </div>
+    }
+</div>

@@ -263,3 +263,21 @@ main .row.justify-content-center > [class*="col-md-"] {
 .btn-link.nav-link:focus {
   box-shadow: 0 0 0 0.2rem var(--focus-ring);
 }
+
+/* Forum lists and posts */
+.forum-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.forum-card .card-header,
+.forum-card .list-group-item {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-main);
+}
+
+.post-content {
+  white-space: pre-wrap;
+}

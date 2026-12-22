@@ -10,13 +10,6 @@
 
             <h2 class="mb-4">Utwórz nowy wątek</h2>
 
-            @if (ViewBag.Message != null)
-            {
-                <div class="alert alert-success">
-                    @ViewBag.Message
-                </div>
-            }
-
             <form asp-controller="Thread"
                   asp-action="Create"
                   method="post">
@@ -61,13 +54,16 @@
                           class="text-danger"></span>
                 </div>
 
-                <div class="form-check mb-3">
-                    <input asp-for="IsPinned"
-                           class="form-check-input" />
+                @if (User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Moderator))
+                {
+                    <div class="form-check mb-3">
+                        <input asp-for="IsPinned"
+                               class="form-check-input" />
 
-                    <label asp-for="IsPinned"
-                           class="form-check-label"></label>
-                </div>
+                        <label asp-for="IsPinned"
+                               class="form-check-label"></label>
+                    </div>
+                }
 
                 <button type="submit"
                         class="btn btn-primary w-100">

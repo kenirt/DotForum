@@ -9,6 +9,8 @@ public interface IUserRepository
         CancellationToken cancellationToken = default
     );
 
+    Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default);
+
     Task<bool> UserNameExistsAsync(string userName, CancellationToken cancellationToken = default);
 
     Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken = default);
