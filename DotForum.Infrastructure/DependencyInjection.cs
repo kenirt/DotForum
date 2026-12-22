@@ -1,6 +1,5 @@
-using DotForum.Domain.Abstractions;
+using DotForum.Application.Abstractions;
 using DotForum.Infrastructure.Data;
-using DotForum.Infrastructure.InMemory;
 using DotForum.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -19,7 +18,6 @@ public static class DependencyInjection
             options.UseSqlite(configuration.GetConnectionString("DefaultConnection"))
         );
 
-        services.AddSingleton<IUserStore, InMemoryUserStore>();
         services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
 
         services.AddScoped<DbSeeder>();

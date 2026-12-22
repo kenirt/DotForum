@@ -1,14 +1,15 @@
-﻿using DotForum.Domain.Abstractions;
+﻿using DotForum.Application.Abstractions;
+using DotForum.Domain.Abstractions;
 using DotForum.Domain.Entities;
 
 namespace DotForum.Application.Services;
 
 public class AccountService : IAccountService
 {
-    private readonly IUserStore _users;
+    private readonly IUserRepository _users;
     private readonly IPasswordHasher _hasher;
 
-    public AccountService(IUserStore users, IPasswordHasher hasher)
+    public AccountService(IUserRepository users, IPasswordHasher hasher)
     {
         _users = users;
         _hasher = hasher;
@@ -28,7 +29,7 @@ public class AccountService : IAccountService
             Email = email,
             Role = Roles.User,
         };
-        user.PasswordHash = _hasher.Hash(user, password);
+        user.PasswordHash = _hasher.Hash(password);
         _users.Add(user);
 
         return new RegisterResult(true, User: user);
@@ -39,6 +40,6 @@ public class AccountService : IAccountService
         var user = _users.FindByUserNameOrEmail(userNameOrEmail);
         if (user is null)
             return null;
-        return _hasher.Verify(user, user.PasswordHash, password) ? user : null;
+        return _hasher.Verify(user.PasswordHash, password) ? user : null;
     }
 }
