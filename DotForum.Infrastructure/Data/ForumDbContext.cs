@@ -1,6 +1,5 @@
 ﻿using DotForum.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using Thread = DotForum.Domain.Entities.Thread;
 
 namespace DotForum.Infrastructure.Data;
 
@@ -12,7 +11,7 @@ public class ForumDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Forum> Forums => Set<Forum>();
-    public DbSet<Thread> Threads => Set<Thread>();
+    public DbSet<ForumThread> Threads => Set<ForumThread>();
     public DbSet<Post> Posts => Set<Post>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -42,7 +41,7 @@ public class ForumDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        modelBuilder.Entity<Thread>(e =>
+        modelBuilder.Entity<ForumThread>(e =>
         {
             e.Property(t => t.Title).HasMaxLength(200).IsRequired();
             e.HasOne(t => t.Forum)

@@ -2,7 +2,7 @@
 
 namespace DotForum.Domain.Entities;
 
-public class Thread : Entity<int>
+public class ForumThread : Entity<int>
 {
     public string Title { get; set; } = string.Empty;
     public bool IsPinned { get; set; }

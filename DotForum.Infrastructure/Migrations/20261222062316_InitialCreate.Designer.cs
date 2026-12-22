@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DotForum.Infrastructure.Migrations
 {
     [DbContext(typeof(ForumDbContext))]
-    [Migration("20261220140321_InitialCreate")]
+    [Migration("20261222062316_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -34,13 +34,6 @@ namespace DotForum.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "General"
-                        });
                 });
 
             modelBuilder.Entity("DotForum.Domain.Entities.Forum", b =>
@@ -65,15 +58,38 @@ namespace DotForum.Infrastructure.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Forums");
+                });
 
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CategoryId = 1,
-                            Description = "Forum powitalne",
-                            Name = "Welcome"
-                        });
+            modelBuilder.Entity("DotForum.Domain.Entities.ForumThread", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AuthorId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ForumId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsPinned")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ForumId");
+
+                    b.ToTable("Threads");
                 });
 
             modelBuilder.Entity("DotForum.Domain.Entities.Post", b =>
@@ -105,59 +121,6 @@ namespace DotForum.Infrastructure.Migrations
                     b.HasIndex("ThreadId");
 
                     b.ToTable("Posts");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AuthorId = 1,
-                            Content = "Wiadomość startowa.",
-                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ThreadId = 1
-                        });
-                });
-
-            modelBuilder.Entity("DotForum.Domain.Entities.Thread", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("AuthorId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("ForumId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsPinned")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AuthorId");
-
-                    b.HasIndex("ForumId");
-
-                    b.ToTable("Threads");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AuthorId = 1,
-                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ForumId = 1,
-                            IsPinned = true,
-                            Title = "Witaj na forum"
-                        });
                 });
 
             modelBuilder.Entity("DotForum.Domain.Entities.User", b =>
@@ -166,16 +129,39 @@ namespace DotForum.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("AvatarPath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("InactivityMinutes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ManualRank")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("RegisteredAt")
+                    b.Property<int>("PostCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PostsPerPage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Theme")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Username")
@@ -192,16 +178,6 @@ namespace DotForum.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Email = "admin@dotforum.local",
-                            PasswordHash = "123456789",
-                            RegisteredAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Username = "admin"
-                        });
                 });
 
             modelBuilder.Entity("DotForum.Domain.Entities.Forum", b =>
@@ -215,26 +191,7 @@ namespace DotForum.Infrastructure.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("DotForum.Domain.Entities.Post", b =>
-                {
-                    b.HasOne("DotForum.Domain.Entities.User", "Author")
-                        .WithMany("Posts")
-                        .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("DotForum.Domain.Entities.Thread", "Thread")
-                        .WithMany("Posts")
-                        .HasForeignKey("ThreadId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Author");
-
-                    b.Navigation("Thread");
-                });
-
-            modelBuilder.Entity("DotForum.Domain.Entities.Thread", b =>
+            modelBuilder.Entity("DotForum.Domain.Entities.ForumThread", b =>
                 {
                     b.HasOne("DotForum.Domain.Entities.User", "Author")
                         .WithMany("Threads")
@@ -253,6 +210,25 @@ namespace DotForum.Infrastructure.Migrations
                     b.Navigation("Forum");
                 });
 
+            modelBuilder.Entity("DotForum.Domain.Entities.Post", b =>
+                {
+                    b.HasOne("DotForum.Domain.Entities.User", "Author")
+                        .WithMany("Posts")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DotForum.Domain.Entities.ForumThread", "Thread")
+                        .WithMany("Posts")
+                        .HasForeignKey("ThreadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Thread");
+                });
+
             modelBuilder.Entity("DotForum.Domain.Entities.Category", b =>
                 {
                     b.Navigation("Forums");
@@ -263,7 +239,7 @@ namespace DotForum.Infrastructure.Migrations
                     b.Navigation("Threads");
                 });
 
-            modelBuilder.Entity("DotForum.Domain.Entities.Thread", b =>
+            modelBuilder.Entity("DotForum.Domain.Entities.ForumThread", b =>
                 {
                     b.Navigation("Posts");
                 });

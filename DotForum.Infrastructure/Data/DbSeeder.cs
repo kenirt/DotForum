@@ -2,7 +2,6 @@
 using DotForum.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Thread = DotForum.Domain.Entities.Thread;
 
 namespace DotForum.Infrastructure.Data;
 
@@ -82,7 +81,7 @@ public class DbSeeder
 
         if (thread is null)
         {
-            thread = new Thread
+            thread = new ForumThread
             {
                 Title = "Witaj na forum",
                 ForumId = forum.Id,
