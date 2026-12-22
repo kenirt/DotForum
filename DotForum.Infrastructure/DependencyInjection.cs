@@ -16,9 +16,7 @@ public static class DependencyInjection
     )
     {
         services.AddDbContext<ForumDbContext>(options =>
-            options.UseSqlite(
-                configuration.GetConnectionString("ForumDatabase") ?? "Data Source=dotforum.db"
-            )
+            options.UseSqlite(configuration.GetConnectionString("DefaultConnection"))
         );
 
         services.AddSingleton<IUserStore, InMemoryUserStore>();
