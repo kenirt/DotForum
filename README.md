@@ -14,8 +14,8 @@ Discussion forum web application built with **ASP.NET Core MVC** on **.NET 10**.
 
 ```text
 DotForum.slnx
-├── DotForum.Domain          # Core domain entities and rules
-├── DotForum.Application     # Use cases and repository/service abstractions (Scrutor DI)
+├── DotForum.Domain          # Core domain entities, rules, and repository interfaces
+├── DotForum.Application     # Use cases and service abstractions (Scrutor DI)
 ├── DotForum.Infrastructure  # Data access (EF Core) and infrastructure implementations
 └── DotForum.Web             # ASP.NET Core MVC controllers, view models, and Razor views
 ```

@@ -1,4 +1,4 @@
-﻿using DotForum.Domain.Abstractions;
+﻿using DotForum.Application.Abstractions;
 using DotForum.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -46,7 +46,7 @@ public class DbSeeder
                 Role = Roles.Admin,
             };
 
-            admin.PasswordHash = _hasher.Hash(admin, password);
+            admin.PasswordHash = _hasher.Hash(password);
 
             _context.Users.Add(admin);
             await _context.SaveChangesAsync();

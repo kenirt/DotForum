@@ -1,6 +1,5 @@
 ﻿using System.Security.Cryptography;
-using DotForum.Domain.Abstractions;
-using DotForum.Domain.Entities;
+using DotForum.Application.Abstractions;
 
 namespace DotForum.Infrastructure.Security;
 
@@ -11,14 +10,14 @@ public class Pbkdf2PasswordHasher : IPasswordHasher
     private const int Iterations = 100_000;
     private static readonly HashAlgorithmName Algorithm = HashAlgorithmName.SHA256;
 
-    public string Hash(User user, string password)
+    public string Hash(string password)
     {
         var salt = RandomNumberGenerator.GetBytes(SaltSize);
         var key = Rfc2898DeriveBytes.Pbkdf2(password, salt, Iterations, Algorithm, KeySize);
         return $"{Iterations}.{Convert.ToBase64String(salt)}.{Convert.ToBase64String(key)}";
     }
 
-    public bool Verify(User user, string hash, string password)
+    public bool Verify(string hash, string password)
     {
         var parts = hash.Split('.', 3);
         if (parts.Length != 3)

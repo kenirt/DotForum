@@ -2,7 +2,7 @@
 
 namespace DotForum.Domain.Abstractions;
 
-public interface IUserStore
+public interface IUserRepository
 {
     User? FindById(int id);
     User? FindByUserName(string userName);

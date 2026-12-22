@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DotForum.Infrastructure.Data;
 
-public class EfUserStore : IUserStore
+public class EfUserRepository : IUserRepository
 {
     private readonly ForumDbContext _context;
 
-    public EfUserStore(ForumDbContext context)
+    public EfUserRepository(ForumDbContext context)
     {
         _context = context;
     }
