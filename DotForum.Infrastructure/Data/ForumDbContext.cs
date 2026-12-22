@@ -3,11 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DotForum.Infrastructure.Data;
 
-public class ForumDbContext : DbContext
+public class ForumDbContext(DbContextOptions<ForumDbContext> options) : DbContext(options)
 {
-    public ForumDbContext(DbContextOptions<ForumDbContext> options)
-        : base(options) { }
-
     public DbSet<User> Users => Set<User>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Forum> Forums => Set<Forum>();

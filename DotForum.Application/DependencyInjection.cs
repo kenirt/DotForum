@@ -8,11 +8,7 @@ public static class DependencyInjection
     {
         services.Scan(scan =>
             scan.FromAssemblies(typeof(DependencyInjection).Assembly)
-                .AddClasses(classes =>
-                    classes.Where(type =>
-                        type.Name.EndsWith("UseCase") || type.Name.EndsWith("Service")
-                    )
-                )
+                .AddClasses(classes => classes.Where(type => type.Name.EndsWith("UseCase")))
                 .AsSelfWithInterfaces()
                 .WithScopedLifetime()
         );

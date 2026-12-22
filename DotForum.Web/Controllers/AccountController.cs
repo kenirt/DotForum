@@ -1,5 +1,5 @@
 ﻿using System.Security.Claims;
-using DotForum.Application.Services;
+using DotForum.Application.Users;
 using DotForum.Web.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -8,14 +8,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DotForum.Web.Controllers;
 
-public class AccountController : Controller
+public class AccountController(
+    RegisterUserUseCase registerUser,
+    AuthenticateUserUseCase authenticateUser
+) : Controller
 {
-    private readonly IAccountService _accountService;
-
-    public AccountController(IAccountService accountService)
-    {
-        _accountService = accountService;
-    }
+    private readonly RegisterUserUseCase _registerUser = registerUser;
+    private readonly AuthenticateUserUseCase _authenticateUser = authenticateUser;
 
     [HttpGet]
     public IActionResult Register()
@@ -25,12 +24,17 @@ public class AccountController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Register(RegisterViewModel model)
+    public async Task<IActionResult> Register(RegisterViewModel model)
     {
         if (!ModelState.IsValid)
             return View(model);
 
-        var result = _accountService.Register(model.UserName, model.Email, model.Password);
+        var result = await _registerUser.ExecuteAsync(
+            model.UserName,
+            model.Email,
+            model.Password,
+            HttpContext.RequestAborted
+        );
         if (!result.Success)
         {
             ModelState.AddModelError(string.Empty, result.Error!);
@@ -67,7 +71,11 @@ public class AccountController : Controller
         if (!ModelState.IsValid)
             return View(model);
 
-        var user = _accountService.Authenticate(model.UserNameOrEmail, model.Password);
+        var user = await _authenticateUser.ExecuteAsync(
+            model.UserNameOrEmail,
+            model.Password,
+            HttpContext.RequestAborted
+        );
         if (user is null)
         {
             ModelState.AddModelError(string.Empty, "Nieprawidłowe dane logowania.");

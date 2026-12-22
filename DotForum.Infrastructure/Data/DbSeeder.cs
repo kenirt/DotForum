@@ -5,18 +5,11 @@ using Microsoft.Extensions.Configuration;
 
 namespace DotForum.Infrastructure.Data;
 
-public class DbSeeder
+public class DbSeeder(ForumDbContext context, IPasswordHasher hasher, IConfiguration configuration)
 {
-    private readonly ForumDbContext _context;
-    private readonly IPasswordHasher _hasher;
-    private readonly IConfiguration _configuration;
-
-    public DbSeeder(ForumDbContext context, IPasswordHasher hasher, IConfiguration configuration)
-    {
-        _context = context;
-        _hasher = hasher;
-        _configuration = configuration;
-    }
+    private readonly ForumDbContext _context = context;
+    private readonly IPasswordHasher _hasher = hasher;
+    private readonly IConfiguration _configuration = configuration;
 
     public async Task SeedAsync()
     {

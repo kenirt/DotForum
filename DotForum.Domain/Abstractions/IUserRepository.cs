@@ -4,13 +4,14 @@ namespace DotForum.Domain.Abstractions;
 
 public interface IUserRepository
 {
-    User? FindById(int id);
-    User? FindByUserName(string userName);
-    User? FindByEmail(string email);
-    User? FindByUserNameOrEmail(string value);
-    IReadOnlyList<User> GetAll();
-    User Add(User user);
-    void Update(User user);
-    bool Remove(int id);
-    int Count { get; }
+    Task<User?> FindByUserNameOrEmailAsync(
+        string value,
+        CancellationToken cancellationToken = default
+    );
+
+    Task<bool> UserNameExistsAsync(string userName, CancellationToken cancellationToken = default);
+
+    Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken = default);
+
+    Task<bool> TryAddAsync(User user, CancellationToken cancellationToken = default);
 }
