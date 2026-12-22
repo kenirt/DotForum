@@ -60,3 +60,12 @@
     });
   });
 })();
+
+// Show dates in the visitor's local time zone
+document.addEventListener("DOMContentLoaded", () => {
+  const format = new Intl.DateTimeFormat("pl-PL", { dateStyle: "short", timeStyle: "short" });
+
+  document.querySelectorAll("time[datetime]").forEach((el) => {
+    el.textContent = format.format(new Date(el.dateTime));
+  });
+});
