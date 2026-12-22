@@ -23,7 +23,7 @@ public class CreateThreadViewModel
     [Display(Name = "Treść wiadomości")]
     public string Content { get; set; } = string.Empty;
 
-    // TODO: Restrict pinning threads to administrators only once authentication is implemented.
+    // Only honoured for administrators and moderators (checked in ThreadController).
     [Display(Name = "Przyklej wątek na górze listy")]
     public bool IsPinned { get; set; }
 

@@ -1,32 +1,31 @@
-﻿using DotForum.Web.Models;
+using System.Security.Claims;
+using DotForum.Application.Forums;
+using DotForum.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotForum.Web.Controllers;
 
-public class PostController : Controller
+[Authorize]
+public class PostController(GetThreadUseCase getThread, CreatePostUseCase createPost) : Controller
 {
+    private readonly GetThreadUseCase _getThread = getThread;
+    private readonly CreatePostUseCase _createPost = createPost;
+
     [HttpGet]
-    public IActionResult Create(int threadId)
+    public async Task<IActionResult> Create(int threadId)
     {
-        if (threadId <= 0)
-        {
-            return BadRequest("Nieprawidłowy identyfikator wątku.");
-        }
+        var thread = await _getThread.ExecuteAsync(threadId, HttpContext.RequestAborted);
+        if (thread is null)
+            return NotFound();
 
-        var model = new CreatePostViewModel { ThreadId = threadId };
-
-        return View(model);
+        return View(new CreatePostViewModel { ThreadId = thread.Id, ThreadTitle = thread.Title });
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Create(CreatePostViewModel model)
+    public async Task<IActionResult> Create(CreatePostViewModel model)
     {
-        if (model.ThreadId <= 0)
-        {
-            ModelState.AddModelError(nameof(model.ThreadId), "Nieprawidłowy identyfikator wątku.");
-        }
-
         if (string.IsNullOrWhiteSpace(model.Content))
         {
             ModelState.AddModelError(nameof(model.Content), "Treść wiadomości nie może być pusta.");
@@ -34,11 +33,20 @@ public class PostController : Controller
 
         if (ModelState.IsValid)
         {
-            ViewBag.Message = "Odpowiedź została przesłana.";
+            var result = await _createPost.ExecuteAsync(
+                model.ThreadId,
+                int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!),
+                model.Content,
+                HttpContext.RequestAborted
+            );
 
-            ModelState.Clear();
+            if (result.Success)
+                return Redirect(
+                    Url.Action("Details", "Thread", new { id = model.ThreadId })
+                        + $"#post-{result.Id}"
+                );
 
-            return View(new CreatePostViewModel { ThreadId = model.ThreadId });
+            ModelState.AddModelError(string.Empty, result.Error!);
         }
 
         return View(model);

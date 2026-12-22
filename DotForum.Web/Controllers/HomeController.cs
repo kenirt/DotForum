@@ -1,14 +1,17 @@
 using System.Diagnostics;
+using DotForum.Application.Forums;
 using DotForum.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotForum.Web.Controllers;
 
-public class HomeController : Controller
+public class HomeController(GetForumsUseCase getForums) : Controller
 {
-    public IActionResult Index()
+    private readonly GetForumsUseCase _getForums = getForums;
+
+    public async Task<IActionResult> Index()
     {
-        return View();
+        return View(await _getForums.ExecuteAsync(HttpContext.RequestAborted));
     }
 
     public IActionResult Privacy()

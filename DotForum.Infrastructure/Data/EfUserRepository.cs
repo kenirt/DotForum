@@ -17,6 +17,9 @@ public class EfUserRepository(ForumDbContext context) : IUserRepository
             cancellationToken
         );
 
+    public Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default) =>
+        _context.Users.AnyAsync(u => u.Id == id, cancellationToken);
+
     public Task<bool> UserNameExistsAsync(
         string userName,
         CancellationToken cancellationToken = default
