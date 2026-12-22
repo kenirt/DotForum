@@ -17,5 +17,5 @@ public class User : Entity<int>
     public string? ManualRank { get; set; }
 
     public ICollection<Post> Posts { get; set; } = new List<Post>();
-    public ICollection<Thread> Threads { get; set; } = new List<Thread>();
+    public ICollection<ForumThread> Threads { get; set; } = new List<ForumThread>();
 }

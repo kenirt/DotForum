@@ -57,38 +57,7 @@ namespace DotForum.Infrastructure.Migrations
                     b.ToTable("Forums");
                 });
 
-            modelBuilder.Entity("DotForum.Domain.Entities.Post", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("AuthorId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime?>("EditedAt")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("ThreadId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AuthorId");
-
-                    b.HasIndex("ThreadId");
-
-                    b.ToTable("Posts");
-                });
-
-            modelBuilder.Entity("DotForum.Domain.Entities.Thread", b =>
+            modelBuilder.Entity("DotForum.Domain.Entities.ForumThread", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -118,6 +87,37 @@ namespace DotForum.Infrastructure.Migrations
                     b.HasIndex("ForumId");
 
                     b.ToTable("Threads");
+                });
+
+            modelBuilder.Entity("DotForum.Domain.Entities.Post", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AuthorId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("EditedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ThreadId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ThreadId");
+
+                    b.ToTable("Posts");
                 });
 
             modelBuilder.Entity("DotForum.Domain.Entities.User", b =>
@@ -188,26 +188,7 @@ namespace DotForum.Infrastructure.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("DotForum.Domain.Entities.Post", b =>
-                {
-                    b.HasOne("DotForum.Domain.Entities.User", "Author")
-                        .WithMany("Posts")
-                        .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("DotForum.Domain.Entities.Thread", "Thread")
-                        .WithMany("Posts")
-                        .HasForeignKey("ThreadId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Author");
-
-                    b.Navigation("Thread");
-                });
-
-            modelBuilder.Entity("DotForum.Domain.Entities.Thread", b =>
+            modelBuilder.Entity("DotForum.Domain.Entities.ForumThread", b =>
                 {
                     b.HasOne("DotForum.Domain.Entities.User", "Author")
                         .WithMany("Threads")
@@ -226,6 +207,25 @@ namespace DotForum.Infrastructure.Migrations
                     b.Navigation("Forum");
                 });
 
+            modelBuilder.Entity("DotForum.Domain.Entities.Post", b =>
+                {
+                    b.HasOne("DotForum.Domain.Entities.User", "Author")
+                        .WithMany("Posts")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DotForum.Domain.Entities.ForumThread", "Thread")
+                        .WithMany("Posts")
+                        .HasForeignKey("ThreadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Thread");
+                });
+
             modelBuilder.Entity("DotForum.Domain.Entities.Category", b =>
                 {
                     b.Navigation("Forums");
@@ -236,7 +236,7 @@ namespace DotForum.Infrastructure.Migrations
                     b.Navigation("Threads");
                 });
 
-            modelBuilder.Entity("DotForum.Domain.Entities.Thread", b =>
+            modelBuilder.Entity("DotForum.Domain.Entities.ForumThread", b =>
                 {
                     b.Navigation("Posts");
                 });

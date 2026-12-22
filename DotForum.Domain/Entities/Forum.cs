@@ -8,5 +8,5 @@ public class Forum : Entity<int>
     public string? Description { get; set; }
     public int CategoryId { get; set; }
     public Category Category { get; set; } = null!;
-    public ICollection<Thread> Threads { get; set; } = new List<Thread>();
+    public ICollection<ForumThread> Threads { get; set; } = new List<ForumThread>();
 }
